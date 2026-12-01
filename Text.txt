@@ -1,18 +1,20 @@
 
-
-On slide 3:
-1. Delete the "What we need" box and the "Decision today" banner.
-2. In their place, add a box titled "What we'll bring back" with three items:
-   - Time saved: measured time from alert to cause on real issues
-   - Engineer trust: how often answers are rated helpful
-   - Cost: cost per investigation at pilot scale
-3. Change the Scale step's text to: "More teams and playbooks from their
-   recurring incidents; past-incident and change search in ServiceNow; wider
-   read-only access (Datadog, F5, production logs) through security review"
-4. Replace the bottom banner with: "We'll share pilot results in [month]."
-5. Update the speaker notes to: "Next, we prove it with on-call engineers
-   from a few teams on real issues. We'll measure three things: time from
-   alert to cause, whether engineers find the answers helpful, and cost.
-   Then we scale to more teams, adding playbooks from their recurring
-   incidents and wider read-only access, through security review. We'll
-   come back with real numbers in [month]."
+Rewrite slide 3 with the headline "Next: pilot, risk review, then production
+in an estimated 4-6 months".
+1. Change the three roadmap steps to:
+   - "1 Pilot": "On-call engineers from [3] teams use Anchor on real issues in
+     test environments, starting [January]"
+   - "2 Risk & security review": "Engage Risk and ISS partners early and take
+     Anchor through the RTx process. Runs in parallel with the pilot"
+   - "3 Production": "Productionize after RTx approval: production read-only
+     access, more teams, and playbooks from their recurring incidents"
+2. Keep the "What we'll bring back" box (time saved, engineer trust, cost).
+3. Replace the bottom banner with: "Target: production-ready in an estimated
+   4-6 months, subject to RTx approval"
+4. Speaker notes: "Next, we pilot with on-call engineers from a few teams on
+   real issues in test environments. In parallel, we're engaging our Risk and
+   ISS partners and taking Anchor through the RTx process, because that's what
+   it takes to run in production. Anchor was designed for that review from
+   day one: it's read-only, every finding cites its evidence, and every run is
+   recorded for audit. We estimate four to six months to production, depending
+   on the review. We'll share pilot results along the way."
