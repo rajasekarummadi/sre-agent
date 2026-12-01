@@ -1,17 +1,34 @@
-Go ahead with 1-4, with these changes:
-1. Kibana does hold these logs: filebeat-kubernetes*, namespace
-   apl-digital-channels-auth-uat1, "retryExhaust Exception while
-   retrieveCache (ErrorCode=404-001)". So the plan can't assume Kibana has
-   none of it. Separate commit, before this one: report the exact query
-   927efc60 sent (index, fields, values, time window) and why it returned
-   zero, then fix it. My guess: correlationId lives as text inside the JSON
-   in message, so a field query finds nothing.
-2. When a log line is pasted, search Kibana for its ErrorCode and message
-   text in that namespace and time window, not only for an ID field.
-3. Expected rerun answer: the 404-001 lines found live in Kibana plus the
-   code reads, so a data condition at Likely or better. "Searched, not
-   found" is a fail for this case.
-4. Still report item E: are customer, session and transaction IDs masked
-   before the model sees pasted lines?
-Build and test now. No redeploy until I say; that's after tomorrow's demo.
 
+
+Create a 3-slide presentation for our CIO, presented by an Executive Director. Audience: a technology executive. Be precise but avoid deep jargon, and explain any technical term in a few words. Each slide gets a headline that states the point, a clear visual, at most 5 short bullets, and 4-5 sentences of speaker notes written to be read aloud. Use only the facts below and the investigation context I paste. Keep anything in [brackets] as a placeholder. Don't invent numbers.
+
+Slide 1 - "Anchor is an engineered investigation system, not a chatbot wrapper"
+Visual: a left-to-right architecture diagram: Engineer or ServiceNow incident -> Anchor console -> Harness (with a loop inside: Plan -> Read -> Test hypotheses -> Check) -> Read-only tools -> Our systems (cloud platforms, logs, pipelines, ServiceNow, firewall). Label the AI model as one box inside the harness.
+Bullets:
+- Harness engineering: the code around the AI model decides what it may do, for how long, and what counts as proof. Every finding must cite evidence; a reviewer checks the answer before anyone sees it
+- Loop engineering: every investigation follows an SRE method: write a plan from an engineer-written playbook, check what changed first, rank likely causes, test them, and stop on evidence or on a time limit
+- Tools: [6] read-only connectors built on MCP, an open standard; Anchor can look but can never change anything
+- Not a wrapper around Copilot or Claude Code: those help one developer, with that developer's own access, and rules written as instructions. Anchor is a shared service for the on-call team, with its own read-only access, safety rules enforced in code, memory that survives restarts, a full audit trail, and results measured on a fixed test set
+- Built on standard, approved pieces: our Azure OpenAI model, open-source orchestration, our existing platforms. The model can be swapped; the value is in the harness and the playbooks
+Notes: Explain that the AI model is one component; the engineering around it is what makes it dependable. Then explain that the loop mirrors what an experienced SRE does, in minutes. Close with: "Copilot helps one developer write code. Anchor investigates incidents for the whole on-call team, with its safety rules built in. And we built Anchor using Copilot."
+
+Slide 2 - "Early results: [one-line outcome of the DB investigation]"
+Visual: a short timeline of the investigation (question -> what Anchor checked -> cause found), with a small results strip at the bottom.
+Use this investigation context:
+[PASTE DB INVESTIGATION CONTEXT HERE: the question asked, environment, what Anchor checked, the cause it found, its status label, the evidence it cited, how long it took, and how the owning team confirmed it]
+Bullets:
+- The question an engineer asked, in plain words
+- What Anchor checked, in order, and how long it took: [x] minutes
+- The cause it found and the evidence behind it, confirmed by [team]
+- Why it matters: [what would normally be slow or hard about this kind of issue]
+Results strip: [x of 64] test questions answered correctly | median investigation about [x] minutes | about [$x] per investigation | demoed to peer managers on November 24
+Notes: Tell the story of this one investigation as a before-and-after. Say what the engineer would normally have to do by hand, then what Anchor did. Stress that every claim was backed by evidence the engineer could open, and that the owning team confirmed the cause.
+
+Slide 3 - "Next: prove it with on-call teams, then scale"
+Visual: three steps on a simple roadmap: Pilot -> Measure -> Scale.
+Bullets:
+- Pilot with on-call engineers from [3-5] teams, [dates], on real issues in test environments
+- Measure: time from alert to cause, how often answers are rated helpful, and cost per investigation
+- Add next: past-incident and change-request search in ServiceNow, more playbooks from teams' recurring incidents
+- What we need: read-only access to [Datadog, F5, Artifactory] and to production logs, with security sign-off; [a hosting home for the pilot]; a sponsor to recruit pilot teams
+Notes: The pilot turns a strong demo into measured results; we'll come back with real numbers. Every access request is read-only and goes through security review. Ask for one decision today: [the most important ask].
